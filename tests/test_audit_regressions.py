@@ -71,13 +71,6 @@ def test_unused_contact_email_setting_is_not_documented():
     assert "CONTACT_EMAIL" not in read("app/config.py")
 
 
-def test_readme_documents_cloud_run_secret_manager_contract():
-    readme = read("README.md")
-    assert "GCP Cloud Run Release Contract" in readme
-    assert "--set-secrets" in readme
-    assert "Secret Manager" in readme
-
-
 def test_production_requires_stable_secret_key(monkeypatch):
     from app import create_app
 

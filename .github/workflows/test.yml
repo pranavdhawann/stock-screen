@@ -1,4 +1,4 @@
-name: Test and Deploy
+name: Test
 
 on:
   push:
@@ -8,12 +8,6 @@ on:
 
 permissions:
   contents: read
-  id-token: write
-
-env:
-  PROJECT_ID: stock-sentiment-app-115
-  REGION: us-central1
-  SERVICE: stock-screen
 
 jobs:
   test:
@@ -35,33 +29,3 @@ jobs:
         env:
           DISABLE_CACHE_WARMUP: '1'
         run: python -m pytest -q
-
-  deploy:
-    # Deploy only on pushes to main, never for pull requests.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: test
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Authenticate to Google Cloud (keyless via WIF)
-        uses: google-github-actions/auth@v2
-        with:
-          workload_identity_provider: projects/25476982226/locations/global/workloadIdentityPools/github/providers/github-provider
-          service_account: github-deployer@stock-sentiment-app-115.iam.gserviceaccount.com
-
-      - uses: google-github-actions/setup-gcloud@v2
-
-      - name: Deploy to Cloud Run
-        run: |
-          gcloud run deploy "$SERVICE" \
-            --source . \
-            --region "$REGION" \
-            --project "$PROJECT_ID" \
-            --update-env-vars UMAMI_WEBSITE_ID=e299b28a-a0af-44c5-950a-e3c807498ee4,TRUST_PROXY_HEADERS=true \
-            --quiet
-
-      - name: Smoke test
-        run: |
-          URL=$(gcloud run services describe "$SERVICE" --region "$REGION" --project "$PROJECT_ID" --format='value(status.url)')
-          curl --fail --silent --show-error "$URL/ping"

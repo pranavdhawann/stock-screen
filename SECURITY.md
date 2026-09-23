@@ -19,7 +19,7 @@ We aim to acknowledge reported vulnerabilities within **7 days** and release a f
 
 ### Supported Versions
 
-**Stock Screen is a single deployed application off the `main` branch.** There are no maintained release branches or long-term support versions. Security updates are deployed directly to the live instance at https://stock-screen-25476982226.us-central1.run.app/ and automatically pushed via GitHub Actions.
+**Stock Screen is maintained on the `main` branch.** There are no maintained release branches or long-term support versions. The former hosted instance has been removed; users running their own deployments should update from `main`.
 
 If you run a fork or modified version locally, keep your dependencies up to date using `pip install --upgrade -r requirements.txt`.
 

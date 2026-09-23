@@ -6,7 +6,6 @@
 
 Type a ticker. Get a verdict — bullish/bearish signal, catalysts, risks, filing summaries, and an AI price forecast — in seconds.
 
-[![Live Demo](https://img.shields.io/badge/▶_Live_Demo-stock--screen-FFD700?style=for-the-badge)](https://stock-screen-25476982226.us-central1.run.app/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
 [![Flask](https://img.shields.io/badge/Flask-3.x-000000?style=for-the-badge&logo=flask)](https://flask.palletsprojects.com)
@@ -31,8 +30,6 @@ Institutional traders get Bloomberg terminals. Retail investors get twelve brows
 | 📊 | **Live Terminal UI** | Ticker tape, market movers with sparklines, world clocks, technical overlays (SMA/EMA/Bollinger/RSI/MACD), sentiment-vs-price divergence |
 | 🌏 | **Two Markets** | US (NYSE/Nasdaq) and India (NSE/BSE) with the right currency, indices, and filing sources per market |
 | ⭐ | **Accounts & Watchlists** | Free sign-in (email + password, server-side sessions) with a personal watchlist that follows you across devices — one click to watch any stock from its analysis page |
-
-**[→ Try the live demo](https://stock-screen-25476982226.us-central1.run.app/)** — no signup, no API key needed to browse.
 
 ---
 
@@ -135,30 +132,6 @@ docker run --env-file .env -p 8080:8080 stock-screen
 
 The container runs Gunicorn as a non-root user and fails fast if `SECRET_KEY` is missing in production.
 
-### GCP Cloud Run Release Contract
-
-The live deployment is GCP Cloud Run (deployed automatically from `main` via GitHub Actions with keyless WIF auth). Do not deploy secret values as plain environment variables — store `SECRET_KEY`, `GROQ_API_KEY`, `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, and other provider keys in Secret Manager and wire them with `--set-secrets` or `--update-secrets`.
-
-Use a dedicated runtime service account with only `roles/secretmanager.secretAccessor` on the secrets this service reads:
-
-```powershell
-gcloud services enable secretmanager.googleapis.com
-gcloud iam service-accounts create infoedge-runner --display-name "Stock Screen Cloud Run runtime"
-gcloud secrets add-iam-policy-binding infoedge-secret-key `
-  --member serviceAccount:infoedge-runner@PROJECT_ID.iam.gserviceaccount.com `
-  --role roles/secretmanager.secretAccessor
-
-gcloud run deploy stock-screen `
-  --region us-central1 `
-  --source . `
-  --service-account infoedge-runner@PROJECT_ID.iam.gserviceaccount.com `
-  --set-env-vars FLASK_ENV=production,LOG_LEVEL=INFO,TRUST_PROXY_HEADERS=true,TRUSTED_PROXY_HOPS=1,MAX_CONTENT_LENGTH=1048576 `
-  --set-secrets SECRET_KEY=infoedge-secret-key:latest,GROQ_API_KEY=infoedge-groq-api-key:latest,SUPABASE_URL=infoedge-supabase-url:latest,SUPABASE_SERVICE_KEY=infoedge-supabase-service-key:latest `
-  --allow-unauthenticated
-```
-
-Rotate any key that was ever configured as a plain env var before relying on Secret Manager references. For stronger public protection, front Cloud Run with an HTTPS load balancer + Cloud Armor and set ingress to `internal-and-cloud-load-balancing`.
-
 ---
 
 ## Roadmap
@@ -194,8 +167,6 @@ MIT — see [LICENSE](LICENSE).
 ---
 
 <div align="center">
-  <a href="https://stock-screen-25476982226.us-central1.run.app/"><strong>▶ Try the Live Demo</strong></a>
-  &nbsp;·&nbsp;
   <a href="https://github.com/pranavdhawann/stock-screen/issues">Report a bug</a>
   &nbsp;·&nbsp;
   <a href="https://github.com/pranavdhawann/stock-screen/issues">Request a feature</a>

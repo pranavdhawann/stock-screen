@@ -88,7 +88,7 @@ tests/
   test_lstm_packaging.py       lstm imports cleanly without sys.path hacks
 
 .github/
-  workflows/deploy.yml  CI: pytest on PRs, auto-deploy main to Cloud Run
+  workflows/test.yml    CI: pytest on PRs and pushes to main
   PULL_REQUEST_TEMPLATE.md
 ```
 
@@ -114,10 +114,9 @@ Run tests locally before pushing. CI runs them again on every pull request and b
 ### CI/CD Pipeline
 
 - **On every pull request:** pytest runs in Ubuntu with Python 3.11 and CPU torch. Must pass to merge.
-- **On push to main:** Same test suite runs, then auto-deploys to GCP Cloud Run via keyless WIF auth.
-- **Smoke test:** After deployment, a curl to `/ping` confirms the service is live.
+- **On push to main:** The same test suite runs.
 
-Never commit secrets to `.env` or lock files. Use GCP Secret Manager for production keys.
+Never commit secrets to `.env` or lock files.
 
 ### Code Style
 

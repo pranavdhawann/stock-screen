@@ -156,11 +156,6 @@ def test_config_parses_trusted_proxy_hops_with_fallback(monkeypatch):
     assert config._parse_trusted_proxy_hops() == 1
 
 
-def test_deploy_workflow_enables_trust_proxy_headers():
-    deploy = _read(".github/workflows/deploy.yml")
-    assert "TRUST_PROXY_HEADERS=true" in deploy
-
-
 # ── (2) Bounded rate-limit map sweep ───────────────────────────────────
 
 
