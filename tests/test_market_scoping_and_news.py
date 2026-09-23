@@ -6,7 +6,7 @@ empty-state bug; per-stock news volume; and sentiment history persistence via
 the local fallback store used when Supabase is not configured.
 """
 import json
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
 
 import pytest
 
@@ -191,7 +191,7 @@ def test_sentiment_store_round_trips_and_upserts(tmp_path, monkeypatch):
 
     monkeypatch.setattr(store, "_instance_dir", lambda: str(tmp_path))
 
-    today = date(2026, 7, 22).isoformat()
+    today = datetime.now(timezone.utc).date().isoformat()
     now = datetime.now(timezone.utc).isoformat()
 
     assert store.record_sentiment_snapshot(
