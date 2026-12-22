@@ -2,6 +2,8 @@
 
 # 📈 Stock Screen
 
+> **Retired:** this project was retired in May 2026. The hosted demo is offline; the code remains for reference.
+
 **A free, open-source Bloomberg-style terminal for stock sentiment, news, SEC filings, and AI forecasting.**
 
 Type a ticker. Get a verdict — bullish/bearish signal, catalysts, risks, filing summaries, and an AI price forecast — in seconds.
